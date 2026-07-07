@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naufil's 2nd Birthday</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(-45deg,#7b2ff7,#f107a3,#4facfe,#43e97b);background-size:400% 400%;animation:bg 12s ease infinite;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;overflow:hidden}
+@keyframes bg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.balloon{position:absolute;width:40px;height:55px;border-radius:50%;opacity:.8;animation:float 12s linear infinite}
+.balloon:after{content:"";position:absolute;left:19px;top:55px;width:2px;height:80px;background:#fff}
+@keyframes float{from{transform:translateY(110vh)}to{transform:translateY(-150px)}}
+.card{max-width:700px;width:100%;background:rgba(255,255,255,.15);backdrop-filter:blur(12px);border-radius:24px;padding:30px;color:#fff;text-align:center;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+h1{margin:0;font-size:2.4rem}h2{margin:.4rem 0;color:#ffe66d}
+button,a.btn{display:inline-block;margin:8px;padding:12px 20px;border:none;border-radius:30px;background:#ff4081;color:#fff;text-decoration:none;cursor:pointer;transition:.3s}
+button:hover,a.btn:hover{transform:scale(1.08)}
+#count{font-size:1.2rem;font-weight:bold;margin:15px 0}
+@media(max-width:600px){h1{font-size:1.8rem}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="balloon" style="left:8%;background:#ff4d6d;animation-delay:0s"></div>
+<div class="balloon" style="left:28%;background:#ffd93d;animation-delay:2s"></div>
+<div class="balloon" style="left:55%;background:#6bcB77;animation-delay:5s"></div>
+<div class="balloon" style="left:82%;background:#4d96ff;animation-delay:1s"></div>
+
+
+<div class="card">
+<h1>🎉 You're Invited to! 🎉</h1>
+<h2>Naufil's 2nd Birthday</h2>
+<p>Join us in celebrating a day full of joy, laughter, cake, and unforgettable memories.🎂🥳</p>
+<hr style="border-color:rgba(255,255,255,.3)">
+<p><b>😎 Birthday Boy:</b> Naufil</p>
+<p><b>📅 Date:</b> 10th July 2026</p>
+<p><b>🕖 Time:</b> <b>7:30</b> PM  to <b>10:30</b> PM</p>
+<p><b>📍 Venue:</b> Café Foodizo</p>
+<div id="count"></div>
+<button id="theme">🎨 Change Theme</button>
+<a class="btn" href="https://maps.app.goo.gl/qcKV4aeLHuPfGvqTA?g_st=aw" target="_blank">📍 View Location</a>
+</div>
+
+<script>
+const colors = [
+    ["#7b2ff7", "#f107a3", "#4facfe", "#43e97b"],
+    ["#ff9a9e", "#fad0c4", "#fbc2eb", "#a18cd1"],
+    ["#00c6ff", "#0072ff", "#00f260", "#0575e6"]
+];
+
+let i = 0;
+
+document.getElementById("theme").onclick = () => {
+    i = (i + 1) % colors.length;
+
+    document.body.style.background =
+        "linear-gradient(-45deg," + colors[i].join(",") + ")";
+    document.body.style.backgroundSize = "400% 400%";
+};
+
+// 🎂 Countdown ends when birthday starts (10 July 2026, 12:00 AM PKT)
+const target = new Date(2026, 6, 10, 0, 0, 0);
+
+function tick() {
+
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+
+        document.getElementById("count").innerHTML =
+            "🎉 Happy 2nd Birthday, Naufil! 🎂🥳";
+
+        clearInterval(timer);
+
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("count").innerHTML =
+        `⏳ ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+tick();
+
+const timer = setInterval(tick, 1000);
+
+</script>
+</body>
+</html>
